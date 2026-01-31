@@ -10,16 +10,19 @@ const Navbar = () => {
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden';
-            document.documentElement.style.overflow = 'hidden';
+            document.body.style.position = 'fixed'; // Stronger lock for iOS
+            document.body.style.width = '100%';
         } else {
             document.body.style.overflow = 'auto';
-            document.documentElement.style.overflow = 'auto';
+            document.body.style.position = '';
+            document.body.style.width = '';
         }
 
         // Cleanup function to reset overflow when component unmounts
         return () => {
             document.body.style.overflow = 'auto';
-            document.documentElement.style.overflow = 'auto';
+            document.body.style.position = '';
+            document.body.style.width = '';
         };
     }, [isOpen]);
 
